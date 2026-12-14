@@ -31,10 +31,10 @@ twat-labs experiments   # list any experiment modules found in the package
 
 Individual entry-point shortcuts are also installed:
 
-| Script | Equivalent |
-|---|---|
-| `twat-labs-version` | `twat-labs version` |
-| `twat-labs-info` | `twat-labs info` |
+| Script                  | Equivalent              |
+| ----------------------- | ----------------------- |
+| `twat-labs-version`     | `twat-labs version`     |
+| `twat-labs-info`        | `twat-labs info`        |
 | `twat-labs-experiments` | `twat-labs experiments` |
 
 ## Python API
