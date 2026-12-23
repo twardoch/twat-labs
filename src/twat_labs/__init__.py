@@ -10,7 +10,7 @@ Public API
 __version__ : str
     The installed package version (derived from git tags via hatch-vcs).
 main : callable
-    Fire-based CLI dispatcher (also exposed as the ``twat-labs`` console script).
+    CLI dispatcher shared with the ``twat-labs`` console script.
 
 Role in twat ecosystem
 -----------------------
@@ -21,14 +21,14 @@ discover this package and surface its commands alongside those of other plugins.
 
 from __future__ import annotations
 
-import runpy
-
 from twat_labs.__version__ import __version__
 
 
 def main() -> None:
-    """CLI entry point for twat-labs (delegates to Fire dispatcher)."""
-    runpy.run_module("twat_labs.__main__", run_name="__main__", alter_sys=True)
+    """Load the dispatcher lazily so python -m twat_labs runs it only once."""
+    from twat_labs.__main__ import main as dispatch  # noqa: PLC0415
+
+    dispatch()
 
 
 __all__ = ["__version__", "main"]

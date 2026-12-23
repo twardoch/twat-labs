@@ -10,6 +10,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ### Changed
 
 - Python 3.12 or newer is required.
+- All entry points use the shared launcher in `twat>=3.0.0`. Unknown or repeated
+  options and one-letter option shortcuts fail before execution. Use
+  `--verbose=true` or `--verbose=false`. Help (`-h` or `--help`) prints to
+  stdout without running the command.
 - README rewritten to match the actual CLI.
 
 ### Removed

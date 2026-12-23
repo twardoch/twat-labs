@@ -8,7 +8,7 @@ Experimental sandbox plugin for the [twat](https://pypi.org/project/twat/) ecosy
 a place for features under evaluation before they move into `twat` or a `twat-*` package.
 It currently ships the plugin skeleton and no experiment modules.
 
-Requires Python 3.12 or newer.
+Requires Python 3.12 or newer and `twat>=3.0.0`.
 
 ## Installation
 
@@ -25,8 +25,9 @@ twat-labs experiments   # list experiment modules in the package
 twat labs experiments   # the same, through the twat dispatcher
 ```
 
-`twat-labs-version`, `twat-labs-info` and `twat-labs-experiments` are shortcuts.
-`python -m twat_labs` also works.
+`twat-labs-version`, `twat-labs-info` and `twat-labs-experiments` are standalone
+commands. Try `python -m twat_labs info --help` for help without running `info`.
+Use full option names such as `--verbose` or `--verbose=false`.
 
 ## Python
 

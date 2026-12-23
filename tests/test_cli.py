@@ -1,62 +1,66 @@
 # this_file: tests/test_cli.py
 """CLI tests for twat-labs."""
 
-from __future__ import annotations
-
 import subprocess
 import sys
+from collections.abc import Callable
+
+import pytest
+
+import twat_labs
+from twat_labs import __main__ as cli
 
 
-def _run(*args: str) -> subprocess.CompletedProcess:
-    return subprocess.run(
-        [sys.executable, "-m", "twat_labs", *args],
-        capture_output=True,
-        text=True,
-        check=False,
-    )
+@pytest.mark.parametrize(
+    ("args", "expected"),
+    [
+        (["version", "--verbose=false"], twat_labs.__version__),
+        (["info"], "twat-labs"),
+        (["experiments"], None),
+        (["--help"], "SYNOPSIS"),
+        (["info", "--help"], "SYNOPSIS"),
+        (["experiments", "--help"], "SYNOPSIS"),
+    ],
+)
+def test_module(args: list[str], expected: str | None) -> None:
+    result = subprocess.run([sys.executable, "-m", "twat_labs", *args], capture_output=True, text=True, check=True)
+    assert result.stdout.strip()
+    if expected:
+        assert expected in result.stdout
+    if args[0] == "version":
+        assert "." in result.stdout
 
 
-def test_help_exits_zero() -> None:
-    """twat-labs --help exits 0 and prints output (Fire writes help to stderr)."""
-    r = _run("--help")
-    assert r.returncode == 0
-    out = r.stdout + r.stderr
-    assert out.strip()
+@pytest.mark.parametrize("main", [cli.main, twat_labs.main])
+def test_arguments(main: Callable[[], None], monkeypatch: pytest.MonkeyPatch) -> None:
+    def probe(path: str, *, flag: bool = True) -> None:
+        calls.append((path, flag))
+
+    calls: list[tuple[str, bool]] = []
+    monkeypatch.setitem(cli.COMMANDS, "probe", probe)
+    args = ["twat-labs", "probe", "2024_01", "--flag=false"]
+    monkeypatch.setattr(sys, "argv", [*args, "--help"])
+    main()
+    assert not calls
+    monkeypatch.setattr(sys, "argv", [*args, "--unknown"])
+    with pytest.raises(SystemExit) as exc:
+        main()
+    assert exc.value.code == 2
+    assert not calls
+    monkeypatch.setattr(sys, "argv", args)
+    main()
+    assert calls == [("2024_01", False)]
 
 
-def test_version_exits_zero() -> None:
-    """twat-labs version prints a semver string."""
-    r = _run("version")
-    assert r.returncode == 0
-    assert r.stdout.strip()
-
-
-def test_version_looks_like_semver() -> None:
-    """Version string contains at least one dot."""
-    r = _run("version")
-    assert "." in r.stdout
-
-
-def test_info_exits_zero() -> None:
-    """twat-labs info exits 0."""
-    r = _run("info")
-    assert r.returncode == 0
-    assert "twat-labs" in r.stdout
-
-
-def test_info_help() -> None:
-    """twat-labs info --help exits 0."""
-    r = _run("info", "--help")
-    assert r.returncode == 0
-
-
-def test_experiments_exits_zero() -> None:
-    """twat-labs experiments exits 0."""
-    r = _run("experiments")
-    assert r.returncode == 0
-
-
-def test_experiments_help() -> None:
-    """twat-labs experiments --help exits 0."""
-    r = _run("experiments", "--help")
-    assert r.returncode == 0
+@pytest.mark.parametrize("verb", ["version", "info", "experiments"])
+@pytest.mark.parametrize("option", ["--unknown", "--help"])
+def test_shortcuts_validate_before_calling(verb: str, option: str, monkeypatch: pytest.MonkeyPatch) -> None:
+    monkeypatch.setattr(cli, f"_{verb}", lambda: pytest.fail("command ran"))
+    monkeypatch.setattr(sys, "argv", [f"twat-labs-{verb}", option])
+    command = getattr(cli, f"cmd_{verb}")
+    if option == "--help":
+        command()
+    else:
+        with pytest.raises(SystemExit) as exc:
+            command()
+        assert exc.value.code == 2

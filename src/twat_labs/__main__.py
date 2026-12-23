@@ -1,5 +1,5 @@
 # this_file: src/twat_labs/__main__.py
-"""Fire CLI entry point for twat-labs."""
+"""CLI entry points for twat-labs."""
 
 from __future__ import annotations
 
@@ -7,7 +7,7 @@ import importlib
 import pkgutil
 import sys
 
-import fire
+from twat.common.cli import run_cli
 
 from twat_labs.__version__ import __version__
 
@@ -65,23 +65,19 @@ COMMANDS: dict[str, object] = {
 
 
 def cmd_version() -> None:
-    """Entry point: twat-labs-version."""
-    fire.Fire(_version, name="twat-labs-version")
+    run_cli(_version, name="twat-labs-version")
 
 
 def cmd_info() -> None:
-    """Entry point: twat-labs-info."""
-    fire.Fire(_info, name="twat-labs-info")
+    run_cli(_info, name="twat-labs-info")
 
 
 def cmd_experiments() -> None:
-    """Entry point: twat-labs-experiments."""
-    fire.Fire(_experiments, name="twat-labs-experiments")
+    run_cli(_experiments, name="twat-labs-experiments")
 
 
 def main() -> None:
-    """Fire CLI dispatcher for twat-labs."""
-    fire.Fire(COMMANDS, name="twat-labs")
+    run_cli(COMMANDS, name="twat-labs")
 
 
 if __name__ == "__main__":

@@ -35,14 +35,7 @@ classifiers = [
   "Programming Language :: Python :: Implementation :: CPython",
   "Programming Language :: Python :: Implementation :: PyPy",
 ]
-# Runtime Dependencies
-# -------------------
-# External packages required for the project to function
-dependencies = [
-  "fire>=0.6.0", # CLI framework
-  "twat>=1.8.1", # Main twat package
-
-]
+dependencies = ["twat>=3.0.0"]
 
 # Project Authors
 # ---------------
@@ -202,10 +195,6 @@ warn_no_return = true
 warn_unreachable = true
 ignore_missing_imports = true
 
-[[tool.mypy.overrides]]
-module = ["fire", "fire.*"]
-ignore_missing_imports = true
-
 # Coverage.py configuration for test coverage
 [tool.coverage.run]
 source_pkgs = ["twat_labs", "tests"]
@@ -243,10 +232,7 @@ docs = [
   "mkdocs-material>=9.5.0",
   "mkdocstrings[python]>=0.27.0",
 ]
-all = [
-  "twat>=1.8.1", # Main twat package
-
-]
+all = []
 
 # Test environment configuration
 [tool.hatch.envs.test]
