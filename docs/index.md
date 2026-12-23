@@ -42,7 +42,7 @@ Individual entry-point shortcuts are also installed:
 ```python
 import twat_labs
 
-print(twat_labs.__version__)   # e.g. "2.7.9"
+print(twat_labs.__version__)   # e.g. "3.0.0"
 twat_labs.main()               # invoke the CLI dispatcher programmatically
 ```
 
@@ -56,7 +56,7 @@ start with `_`).
 
 ```bash
 # Run tests
-pytest tests/
+uvx hatch test
 
 # Lint + format
 ruff check src/ tests/

@@ -5,7 +5,18 @@ All notable changes to the `twat-labs` project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
-## [Unreleased]
+## [3.0.0]
+
+### Changed
+
+- Python 3.12 or newer is required.
+- README rewritten to match the actual CLI.
+
+### Removed
+
+- Tracked agent files and generated dumps (`.cursor/`, `llms.txt`, `CLEANUP.txt`,
+  `REPO_CONTENT.txt`, `IMPLEMENTATION_SUMMARY.md`, `VERSION.txt`) and the
+  `cleanup.py` helper that generated them.
 
 ## [2.7.9] - 2026-06-29
 
